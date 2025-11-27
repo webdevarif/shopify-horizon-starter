@@ -23,9 +23,12 @@
     {%- render 'meta-tags' -%}
     {%- render 'stylesheets' -%}
     {%- render 'fonts' -%}
+    <link rel="preload" href="{{ 'wa-app.js' | asset_url }}" as="script">
+    <script src="{{ 'wa-app.js' | asset_url }}" defer="defer"></script>
     {%- render 'scripts' -%}
     {%- render 'theme-styles-variables' -%}
     {%- render 'color-schemes' -%}
+    {{ 'wa-styles.css' | asset_url | stylesheet_tag }}
 
     {% if request.design_mode %}
       {%- render 'theme-editor' -%}
